@@ -1,12 +1,13 @@
 Summary:	MATE utility programs
 Summary(pl.UTF-8):	Programy użytkowe dla środowiska MATE
 Name:		mate-utils
-Version:	1.28.0
+Version:	1.28.3
 Release:	1
 License:	LGPL v2+ (libmatedict), GPL v2+ (programs), FDL (documentation)
 Group:		X11/Applications/Multimedia
-Source0:	https://pub.mate-desktop.org/releases/1.28/%{name}-%{version}.tar.xz
-# Source0-md5:	b5820b69d1c292712a7a45a933d9c2da
+#Source0Download: https://github.com/mate-desktop/mate-utils/releases
+Source0:	https://github.com/mate-desktop/mate-utils/releases/download/v%{version}/%{name}-%{version}.tar.xz
+# Source0-md5:	f57c60936ce9e5b98de8a4c7df8f51bb
 URL:		https://github.com/mate-desktop/mate-utils
 BuildRequires:	autoconf >= 2.53
 BuildRequires:	automake >= 1:1.11
@@ -43,15 +44,15 @@ BuildRequires:	zlib-devel
 Requires(post,postun):	desktop-file-utils
 Requires(post,postun):	glib2 >= 1:2.50.0
 Requires(post,postun):	gtk-update-icon-cache
-Requires:	glib2 >= 1:2.50.0
-Requires:	gtk+3 >= 3.22
+Requires:	glib2%{?_isa} >= 1:2.50.0
+Requires:	gtk+3%{?_isa} >= 3.22
 Requires:	hicolor-icon-theme
-Requires:	libcanberra-gtk3 >= 0.4
-Requires:	libgtop >= 1:2.12.0
-Requires:	libmatedict = %{version}-%{release}
-Requires:	mate-desktop >= 1.27.1
-Requires:	mate-panel >= 1.17.0
-Requires:	udisks2-libs >= 1.90.0
+Requires:	libcanberra-gtk3%{?_isa} >= 0.4
+Requires:	libgtop%{?_isa} >= 1:2.12.0
+Requires:	libmatedict%{?_isa} = %{version}-%{release}
+Requires:	mate-desktop%{?_isa} >= 1.27.1
+Requires:	mate-panel%{?_isa} >= 1.17.0
+Requires:	udisks2-libs%{?_isa} >= 1.90.0
 BuildRoot:	%{tmpdir}/%{name}-%{version}-root-%(id -u -n)
 
 # use the same libexecdir as mate-panel
@@ -69,8 +70,8 @@ Summary:	MATE Dictionary Protocol client library
 Summary(pl.UTF-8):	Biblioteka kliencka protokołu słownika MATE
 License:	LGPL v2+
 Group:		X11/Libraries
-Requires:	glib2 >= 1:2.50.0
-Requires:	gtk+3 >= 3.22
+Requires:	glib2%{?_isa} >= 1:2.50.0
+Requires:	gtk+3%{?_isa} >= 3.22
 
 %description -n libmatedict
 MATE Dictionary Protocol client library.
@@ -83,9 +84,9 @@ Summary:	Header files for libmatedict library
 Summary(pl.UTF-8):	Pliki nagłówkowe biblioteki libmatedict
 License:	LGPL v2+
 Group:		X11/Development/Libraries
-Requires:	glib2-devel >= 1:2.50.0
-Requires:	gtk+3 >= 3.22
-Requires:	libmatedict = %{version}-%{release}
+Requires:	glib2-devel%{?_isa} >= 1:2.50.0
+Requires:	gtk+3%{?_isa} >= 3.22
+Requires:	libmatedict%{?_isa} = %{version}-%{release}
 
 %description -n libmatedict-devel
 Header files for libmatedict library.
@@ -110,7 +111,7 @@ Summary:	Screenshot utility
 Summary(pl.UTF-8):	Narzędzie do robienia zrzutów ekranu
 Group:		X11/Applications
 Requires(post,postun):	glib2 >= 1:2.50.0
-Requires:	glib2 >= 1:2.50.0
+Requires:	glib2%{?_isa} >= 1:2.50.0
 Conflicts:	mate-utils < 1.8.0-2.1
 
 %description -n mate-screenshot
@@ -134,13 +135,14 @@ To narzędzie pozwala na zrobienie zrzutu ekranu biurka.
 
 %install
 rm -rf $RPM_BUILD_ROOT
+
 %{__make} install \
 	DESTDIR=$RPM_BUILD_ROOT
 
 %{__rm} $RPM_BUILD_ROOT%{_libdir}/libmatedict.la
 
-%{__rm} -r $RPM_BUILD_ROOT%{_localedir}/{es_ES,frp,ie,jv,ku_IQ,pms}
-%{__rm} -r $RPM_BUILD_ROOT%{_datadir}/help/{es_ES,frp,ie,jv,ku_IQ,zh-Hans}
+%{__rm} -r $RPM_BUILD_ROOT%{_localedir}/{frp,ie,jv,ku_IQ,pms}
+%{__rm} -r $RPM_BUILD_ROOT%{_datadir}/help/{frp,ie,jv,ku_IQ,zh-Hans}
 
 # mate-utils gettext domain, mate-{dictionary,disk-usage,analyzer,search-tool,system-log} mate dirs
 %find_lang %{name} --with-mate --all-name
@@ -171,7 +173,7 @@ rm -rf $RPM_BUILD_ROOT
 
 %files -f %{name}.lang
 %defattr(644,root,root,755)
-%doc AUTHORS ChangeLog NEWS README.md
+%doc AUTHORS ChangeLog NEWS README.md THANKS
 %attr(755,root,root) %{_bindir}/mate-dictionary
 %attr(755,root,root) %{_bindir}/mate-disk-image-mounter
 %attr(755,root,root) %{_bindir}/mate-disk-usage-analyzer
@@ -205,12 +207,12 @@ rm -rf $RPM_BUILD_ROOT
 
 %files -n libmatedict
 %defattr(644,root,root,755)
-%attr(755,root,root) %{_libdir}/libmatedict.so.*.*.*
-%attr(755,root,root) %ghost %{_libdir}/libmatedict.so.6
+%{_libdir}/libmatedict.so.*.*.*
+%ghost %{_libdir}/libmatedict.so.6
 
 %files -n libmatedict-devel
 %defattr(644,root,root,755)
-%attr(755,root,root) %{_libdir}/libmatedict.so
+%{_libdir}/libmatedict.so
 %{_includedir}/mate-dict
 %{_pkgconfigdir}/mate-dict.pc
 
